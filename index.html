@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGCOP Interactive Learning Hub | Dr. Kailas M. M. Karande</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+      color: #1e293b;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Floating Pharma, Books & Data Emojis */
+    .floating-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .emoji {
+      position: absolute;
+      bottom: -60px;
+      font-size: 2rem;
+      opacity: 0.16;
+      animation: floatUp 18s linear infinite;
+    }
+    .emoji:nth-child(1) { left: 6%;  animation-duration: 15s; animation-delay: 0s;  font-size: 2.1rem; }
+    .emoji:nth-child(2) { left: 19%; animation-duration: 19s; animation-delay: 2s;  font-size: 1.9rem; }
+    .emoji:nth-child(3) { left: 33%; animation-duration: 16s; animation-delay: 5s;  font-size: 2.2rem; }
+    .emoji:nth-child(4) { left: 48%; animation-duration: 21s; animation-delay: 1s;  font-size: 2.0rem; }
+    .emoji:nth-child(5) { left: 63%; animation-duration: 17s; animation-delay: 4s;  font-size: 2.1rem; }
+    .emoji:nth-child(6) { left: 78%; animation-duration: 20s; animation-delay: 6s;  font-size: 1.9rem; }
+    .emoji:nth-child(7) { left: 91%; animation-duration: 16s; animation-delay: 3s;  font-size: 2.2rem; }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15%  { opacity: 0.18; }
+      85%  { opacity: 0.18; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* Institutional Header Card */
+    .college-header {
+      background: white;
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      border-top: 6px solid #dc2626;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .college-logo {
+      width: 110px;
+      height: auto;
+      flex-shrink: 0;
+    }
+    .college-info { flex: 1; }
+    .trust-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #dc2626;
+      margin: 0 0 4px;
+    }
+    .college-name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+    .faculty-badge {
+      display: inline-block;
+      background: #f1f5f9;
+      border-left: 4px solid #0369a1;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+    .faculty-badge strong { color: #0f172a; }
+
+    /* Subject Sections & Cards */
+    .subject-section { margin-bottom: 40px; }
+    .subject-title {
+      font-size: 1.35rem;
+      color: #0369a1;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      text-decoration: none;
+      color: inherit;
+      border-left: 5px solid #0284c7;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.biostat { border-left-color: #0d9488; }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+    .unit-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #0d9488;
+      background: #ccfbf1;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      align-self: flex-start;
+    }
+    .card.pharma .unit-tag {
+      color: #0369a1;
+      background: #e0f2fe;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    /* Mobile Responsive Header */
+    @media (max-width: 600px) {
+      .college-header { flex-direction: column; text-align: center; }
+      .faculty-badge { border-left: none; border-top: 3px solid #0369a1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Dosage Forms, Books & Data Emojis -->
+  <div class="floating-bg" aria-hidden="true">
+    <span class="emoji">&#128138;</span> <!-- Pill / Capsule -->
+    <span class="emoji">&#128218;</span> <!-- Books -->
+    <span class="emoji">&#128200;</span> <!-- Chart Increasing -->
+    <span class="emoji">&#128137;</span> <!-- Syringe / Parenteral -->
+    <span class="emoji">&#128214;</span> <!-- Open Book -->
+    <span class="emoji">&#128202;</span> <!-- Bar Chart / Data -->
+    <span class="emoji">&#129657;</span> <!-- Adhesive Bandage / Transdermal -->
+  </div>
+
+  <div class="container">
+    <!-- Institutional & Faculty Header -->
+    <header class="college-header">
+      <img src="./logo.png" alt="Samarth Education Trust Logo" class="college-logo">
+      <div class="college-info">
+        <p class="trust-name">Samarth Education Trust</p>
+        <h1 class="college-name">Arvind Gavali College of Pharmacy, Satara</h1>
+        <div class="faculty-badge">
+          Created by: <strong>Dr. Kailas M. M. Karande</strong> &bull; Dept. of Pharmaceutics, AGCOP, Satara
+        </div>
+      </div>
+    </header>
+
+    <!-- Subject 1: General Pharmacy -->
+    <section class="subject-section">
+      <h2 class="subject-title">&#128138; General Pharmacy</h2>
+      <div class="grid">
+        <a href="./general-pharmacy/theory.html" class="card pharma">
+          <span class="unit-tag">Theory</span>
+          <h3>&#128214; General Pharmacy — Theory</h3>
+          <p>Dosage forms, prescription handling, posology, pharmaceutical calculations, and formulation principles.</p>
+        </a>
+        <a href="./general-pharmacy/practical.html" class="card pharma">
+          <span class="unit-tag">Practical</span>
+          <h3>&#128137; General Pharmacy — Practical</h3>
+          <p>Compounding procedures, dispensing exercises, labeling standards, and lab calculations.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Subject 2: Applied Biostatistics -->
+    <section class="subject-section">
+      <h2 class="subject-title">&#128202; Applied Biostatistics (B.Pharm)</h2>
+      <div class="grid">
+        <a href="./applied-biostatistics/unit-1.html" class="card biostat">
+          <span class="unit-tag">Unit I &bull; 6 Hrs</span>
+          <h3>&#128203; Descriptive Statistics</h3>
+          <p>Pharmaceutical data types &amp; sources, central tendency, dispersion, skewness, and NumPy/Pandas analysis.</p>
+        </a>
+
+        <a href="./applied-biostatistics/unit-2.html" class="card biostat">
+          <span class="unit-tag">Unit II &bull; 6 Hrs</span>
+          <h3>&#128200; Probability &amp; Statistical Distributions in Healthcare</h3>
+          <p>Probability laws, Bayes' theorem, random variables, Normal, Binomial &amp; Poisson distributions in Python.</p>
+        </a>
+
+        <a href="./applied-biostatistics/unit-3.html" class="card biostat">
+          <span class="unit-tag">Unit III &bull; 6 Hrs</span>
+          <h3>&#128201; Sampling &amp; Statistical Inference</h3>
+          <p>Sampling techniques, bias, Central Limit Theorem, confidence intervals, hypothesis testing, p-values &amp; errors.</p>
+        </a>
+
+        <a href="./applied-biostatistics/unit-4.html" class="card biostat">
+          <span class="unit-tag">Unit IV &bull; 6 Hrs</span>
+          <h3>&#128202; Basics of Correlation &amp; Regression</h3>
+          <p>Pearson correlation, dose-response scatter plots, simple linear regression, and clinical odds ratios.</p>
+        </a>
+
+        <a href="./applied-biostatistics/unit-5.html" class="card biostat">
+          <span class="unit-tag">Unit V &bull; 6 Hrs</span>
+          <h3>&#128218; Statistical Analysis Using Python – Case-Based Learning</h3>
+          <p>SciPy, Statsmodels &amp; Scikit-learn on pharma datasets, interpreting model summaries, and report writing.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>
